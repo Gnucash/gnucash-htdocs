@@ -1,0 +1,130 @@
+<b>Announcement:</b> GnuCash 5.18 Released
+2026-12-20
+
+<h2>GnuCash 5.18 Released</h2>
+
+<p>The GnuCash development team announces GnuCash 5.18, the nineteenth release in the stable 5.x series.</p>
+
+<h4>Between 5.17 and 5.18, the following bugfixes were accomplished:</h4>
+<ul>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=568659">Bug 568659 - account druid needs more robustness</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=797287">Bug 797287 - summarybar popup is not adjacent to summarybar</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799741">Bug 799741 - Crash trying to open tab context menu with many tabs</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799820">Bug 799820 - Stock Assistant incorrectly records Capital Loss</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799821">Bug 799821 - £ symbol across whole UI shows as Â£</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799826">Bug 799826 - Gnucash 5.17 will not launch in Windows 10 desktop</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799832">Bug 799832 - Investment Lots report crashes on a lot with a sale but no purchase</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799833">Bug 799833 - RFE - Add Options preference to Aging Report to hide inactive Vendors &amp; Customers</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799834">Bug 799834 - In a report page, “Back” button no longer returns to the previous report.</a></li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799840">Bug 799840 - Expenses reconciliation window fails to properly set column widths.</a> Ellipsize the contents of the NUM field if they're too long, preventing it from distorting the transaction grid. </li>
+    <li><a href="https://bugs.gnucash.org/show_bug.cgi?id=799844">Bug 799844 - Account type filter ignored for account-sel-limited option</a></li>
+</ul>
+<h4>The following fixes and improvements were not associated with bug reports:</h4>
+<ul>
+    <li>Lot scrubber improvements to prevent re-orphaning of capital gains splits during a scrub.</li>
+    <li>Update the summary bar on more events: Adding or changing an account and adding splits to a transaction didn't update the summary bar so it could be incorrect.</li>
+    <li>Fix recursion error in the summary bar in account hierarchies with currency accounts following non-currency ones.</li>
+    <li>[gnc-numeric.cpp] Fix parsing of more than 18 decimal places: A decimal string with more than 18 places and a non-zero integer part was silently parsed as the wrong value:    &quot;1.1234567890123456789&quot; -&gt; 0.223456789012345678   &quot;5.0000000000000000001&quot; -&gt; 0.5   &quot;7.4200000000000000000&quot; -&gt; 1.12.</li>
+    <li>[gnc-pricedb.h] Fix int overflow in price denominators: Inputs to GncNumeric should be long long (int64_t) not int (int32_t) to prevent overflows.</li>
+    <li>Fix a GncNumeric printing error where leading zeros in the decimal part of a number, changing for example 3.035 to 3.35.</li>
+    <li>[gnc-account-merge.c] Match accounts by full name when merging in new account trees with Actions>New Account Hierarchy. Before this change it used account name to match which resulted in false matches.</li>
+    <li>Test that the account templates of every locale can be read instead of just the C (USA English) templates.</li>
+    <li>Fix DST transition times for zones east of UTC; they had been set in local time but checked in UTC, causing the calculation to pick the wrong weekend. Expanded timezone DST transition checks to include several east of UTC zones and others with unusual transition days or times.</li>
+    <li>Update quote sources to match changes in Finance::Quote.</li>
+    <li>Fix errors in gnc_numeric_to_words that produced incorrect text amounts when printing checks.</li>
+    <li>Fix incorrect perdiod end date in Balance Sheet/Profit & Loss report when price source set to latest.</li>
+    <li>Leak fixes and efficiency improvements in the engine, backends, and python bindings.</li>
+    <li>Remove narrowing of long longs to ints in business object time64 compares.</li>
+    <li>Remove zero-value imbalance splits with empty memo and action fields on book startup and check-and-repair.</li>
+    <li>AqBanking flicker-code generator: Fix an error that limited codes to half the legal length and guard against buffer overruns.</li>
+    <li>Re-save stored SQL backend passwords only when they're changed.</li>
+    <li>Rewrite the macOS keychain code for the current SecItem API, fixing a build-time deprecation warning, and provide better logging of keychain errors.</li>
+    <li>Fixed a potential buffer overrun in the expression parser.</li>
+    <li>[assistant-stock-transaction.cpp] fix PageCapGain::prepare check. gnc_numeric_check conditional check was inverted. </li>
+    <li>Fix rounding and operator argument order errors in the GncNumeric Python bindings.</li>
+    <li>Fix failing coverage tests with GCC16</li>
+    <li>Filter hidden &quot;split-type&quot; splits from the lot balance calculation</li>
+    <li>Update and correct some errors in the REST scripting example.</li>
+</ul>
+
+<p>New and Updated Translations: Chinese (Simplified Han script), Croatian, Dutch, English (Australia), English (New Zealand), English (United Kingdom), French, German, Hungarian, Japanese, Korean, Portuguese, Portuguese (Brazil), Russian, Spanish (Nicaragua), Swedish</p>
+
+
+<a href="https://hosted.weblate.org/engage/gnucash/">Help translate GnuCash on Weblate</a>
+
+<h4>Known Problems</h4>
+<p><a href="https://bugs.gnucash.org/buglist.cgi?bug_severity=blocker&amp;bug_severity=critical&amp;bug_severity=major&amp;bug_severity=normal&amp;bug_severity=minor&amp;bug_severity=trivial&amp;bug_status=NEW&amp;bug_status=ASSIGNED&amp;bug_status=NEEDINFO&amp;bug_status=REOPENED&amp;limit=0&amp;list_id=8149&amp;order=priority%2Cbug_severity&amp;query_format=advanced">Complete list of all open bugs.</a></p>
+
+<h2>Documentation</h2>
+<h4>Between 5.17 and 5.18 there were no bug fixes.</h4>
+
+<h4>The following fixes and improvements were not associated with bug reports:</h4>
+<ul>
+    <li>Document register reconcile autoclear feature</li>
+    <li>Update workflow action dependencies</li>
+</ul>
+<p>Updated Translations: None.</p>
+
+<h3>Getting GnuCash for Windows and MacOS</h3>
+<p>GnuCash is provided for both Microsoft Windows 10&reg; and later
+    and MacOS 10.13 (High Sierra)&reg; and later in pre-built, all-in-one
+    packages. An installer is provided for Microsoft Windows&reg; while
+    the MacOS&reg; package is a disk image containing a drag-and-drop
+    application bundle.</p>
+
+<p>GnuCash is also available as a flatpak from Flathub.org. <a href="https://wiki.gnucash.org/wiki/Flatpak">Instructions for installing and running.</a></p>
+
+<p>The SHA256 Hashes for the downloadable files are:</p>
+<ul>
+    <li><code>cec194ed512ae9be03f3cba5e7f767a4e67b43336fb69857123fa14f09994ef5</code>&nbsp;&nbsp;gnucash-5.18.tar.bz2</li>
+    <li><code>9ebb004be445f4808ee2379aa1328951e37df1e62224a858e256e45793282832</code>&nbsp;&nbsp;gnucash-5.18.tar.gz</li>
+    <li><code>66400bb59db8ecc2b2656df6f1ea0b9baa3cf073df2bf4e8cc568e5c33cc9c75</code>&nbsp;&nbsp;gnucash-5.18.setup.exe</li>
+    <li><code>a8fb1091be8a9987f9917277110e640a45aecabd1656d35bb45af2bffee774ec</code>&nbsp;&nbsp;Gnucash-Arm-5.18-1.dmg</li>
+    <li><code>b0696f62e51f943b3a4d0d3d05a5fb91374bf8ddc165297563896ae1df7b3ee9</code>&nbsp;&nbsp;Gnucash-Intel-5.18-1.dmg</li>
+    <li><code>78a7463ab49605b9f5b9e426faae34b7d048e0766a94165737d6a94573c03d39</code>&nbsp;&nbsp;gnucash-docs-5.18.tar.gz</li>
+</ul>
+
+<ul>
+    <li>SourceForge:
+        <ul>
+            <li><a href="https://downloads.sourceforge.net/gnucash/gnucash%20%28stable%29/5.18/gnucash-5.18.setup.exe">Win32</a></li>
+            <li><a href="https://downloads.sourceforge.net/gnucash/gnucash%20%28stable%29/5.18/Gnucash-Arm-5.18-1.dmg">Mac-Apple Silicon</a></li>
+            <li><a href="https://downloads.sourceforge.net/gnucash/gnucash%20%28stable%29/5.18/Gnucash-Intel-5.18-1.dmg">Mac-Intel</a></li>
+        </ul></li>
+    <li>Github
+        <ul>
+            <li><a href="https://github.com/Gnucash/gnucash/releases/download/5.18/gnucash-5.18.setup.exe">Win32</a></li>
+            <li><a href="https://github.com/Gnucash/gnucash/releases/download/5.18/Gnucash-Arm-5.18-1.dmg">Mac-Apple Silicon</a></li>
+            <li><a href="https://github.com/Gnucash/gnucash/releases/download/5.18/Gnucash-Intel-5.18-1.dmg">Mac-Intel</a></li>
+        </ul></li></ul>
+
+<h3>Getting GnuCash as source code</h3>
+<p>If you want to compile GnuCash 5.18 for yourself, the source code can be downloaded from:</p>
+<ul>
+
+    <li>Sourceforge: <a href="https://downloads.sourceforge.net/gnucash/gnucash%20%28stable%29/5.18/gnucash-5.18.tar.bz2">bzip2</a>, <a href="https://downloads.sourceforge.net/gnucash/gnucash%20%28stable%29/5.18/gnucash-5.18.tar.gz">gzip</a>.</li>
+
+    <li>Github: <a href="https://github.com/Gnucash/gnucash/releases/download/5.18/gnucash-5.18.tar.bz2">bzip</a>, <a href="https://github.com/Gnucash/gnucash/releases/download/5.18/gnucash-5.18.tar.gz">gzip</a></li>
+
+    <li>You can also checkout the sources directly from the git repository as <a href="https://wiki.gnucash.org/wiki/Git">described here.</a></li>
+</ul>
+
+<p>To compile GnuCash from the source code by yourself, you will need at least <a href="https://www.gtk.org">Gtk+</a> 3.22.30, <a href="https://www.gnu.org/software/guile/">Guile</a> 2.0.9, <a href="https://www.boost.org/">Boost</a> 1.67, <a href="https://webkitgtk.org/">WebKitGtk</a> 2.4, <a href="https://github.com/google/googletest">GoogleTest</a> 1.8.0, <a href="https://cmake.org/">cmake 3.14.5</a> and <a href="http://www.swig.org/">SWIG</a> 3.0.12. Please consult the README.dependencies file in the sources for the exact list of dependencies and versions.</p>
+
+<h3>Getting the documentation</h3>
+
+<p>The documentation is available at <a href="https://www.gnucash.org/docs.phtml">Documentation page</a> of the <a href="https://www.gnucash.org/">GnuCash website</a>. The 5.18 documentation can be found under "GnuCash v5 (current stable release)" in multiple languages both for reading online and for download in pdf, epub, and mobi formats. The documentation is also included in the MacOS and Windows application bundles.</p>
+
+<p>If you want to compile the GnuCash Documentation 5.18 for yourself, the source code can be downloaded from:</p>
+<ul>
+    <li><a href="https://downloads.sourceforge.net/gnucash/gnucash%20%28stable%29/5.18/gnucash-docs-5.18.tar.gz">Sourceforge</a> or <a href="https://github.com/Gnucash/gnucash/releases/download/5.18/gnucash-docs-5.18.tar.gz">GitHub</a></li>
+    <li>You can also checkout the sources directly from the git repository as <a href="https://wiki.gnucash.org/wiki/Git">described here.</a></li>
+</ul>
+
+
+<h3>About the Program</h3>
+
+<p>GnuCash is a free, open source accounting program released under
+    the GNU General Public License (GPL) and available for GNU/Linux,
+    *BSD, Solaris, MacOS, and Microsoft Windows.  Programming on GnuCash
+    began in 1997, and its first stable release was in 1998.</p>
